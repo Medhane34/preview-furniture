@@ -6,24 +6,26 @@ interface PageContainerProps {
     children: ReactNode;
     maxWidth?: "sm" | "md" | "lg" | "xl" | "full";
     paddingX?: "none" | "sm" | "md" | "lg";
-    paddingY?: "none" | "sm" | "md" | "lg" | "xl";
     className?: string;
     as?: "div" | "main" | "section" | "article";
 }
 
+/**
+ * The wrapper. Centers content and prevents it from bleeding to the edges.
+ * Vertical rhythm and backgrounds belong to SectionContainer.
+ */
 export function PageContainer({
     children,
     maxWidth = "lg",
     paddingX = "md",
-    paddingY = "lg",
     className,
     as: Component = "div",
 }: PageContainerProps) {
     const maxWidthClasses = {
         sm: "max-w-3xl",
         md: "max-w-5xl",
-        lg: "max-w-8xl",
-        xl: "max-w-screen-3xl",
+        lg: "max-w-7xl",
+        xl: "max-w-[96rem]",
         full: "max-w-full",
     }[maxWidth];
 
@@ -31,19 +33,11 @@ export function PageContainer({
         none: "px-0",
         sm: "px-4 sm:px-6",
         md: "px-4 sm:px-6 lg:px-8",
-        lg: "px-6 sm:px-10 lg:px-8 xl:px-12",
+        lg: "px-6 sm:px-10 lg:px-12",
     }[paddingX];
 
-    const pyClasses = {
-        none: "py-0",
-        sm: "py-6 sm:py-8",
-        md: "py-10 sm:py-12 lg:py-16",
-        lg: "py-12 sm:py-16 lg:py-0",
-        xl: "py-16 sm:py-20 lg:py-24",
-    }[paddingY];
-
     return (
-        <Component className={cn("mx-auto w-full", maxWidthClasses, pxClasses, pyClasses, className)}>
+        <Component className={cn("mx-auto w-full", maxWidthClasses, pxClasses, className)}>
             {children}
         </Component>
     );

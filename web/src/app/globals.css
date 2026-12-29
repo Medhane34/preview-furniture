@@ -1,21 +1,142 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+@import "../themes/workshop.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Bridge Wise Furniture tokens to Tailwind v4 utilities */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-code);
+
+  /* Brand & site colors */
+  --color-clay: var(--clay);
+  --color-sage: var(--sage);
+  --color-sage-foreground: var(--sage-foreground);
+  --color-oak: var(--oak);
+  --color-oak-foreground: var(--oak-foreground);
+  --color-linen: var(--linen);
+
+  /* Modular surfaces */
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-card-border: var(--card-border);
+
+  /* Product badges */
+  --color-badge-new: var(--badge-new);
+  --color-badge-new-foreground: var(--badge-new-foreground);
+  --color-badge-sale: var(--badge-sale);
+  --color-badge-sale-foreground: var(--badge-sale-foreground);
+  --color-badge-made: var(--badge-made);
+  --color-badge-made-foreground: var(--badge-made-foreground);
+
+  /* Full-width bands */
+  --color-announcement: var(--announcement);
+  --color-announcement-foreground: var(--announcement-foreground);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+
+  /* Motion */
+  --ease-craft: var(--ease-craft);
+  --ease-press: var(--ease-press);
 }
 
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 28%, transparent);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Subtle paper grain for feature bands (upright photos, CTA bands).
+     Reads --grain-opacity so each theme can tune the strength. */
+  .texture-grain {
+    position: relative;
+  }
+
+  .texture-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    border-radius: inherit;
+  }
+
+  .dark .texture-grain::before {
+    mix-blend-mode: screen;
+  }
+
+  /* Scroll reveals.
+     Content is visible by default. Only the animation itself hides and
+     restores the element, so a missed observer can never hide a section. */
+  @keyframes reveal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal[data-revealed="true"],
+  .stagger-group[data-revealed="true"] > * {
+    animation: reveal-rise var(--duration-slow) var(--ease-craft) both;
+  }
+
+  .stagger-group[data-revealed="true"] > *:nth-child(1) {
+    animation-delay: 50ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(3) {
+    animation-delay: 190ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(4) {
+    animation-delay: 260ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(5) {
+    animation-delay: 330ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(6) {
+    animation-delay: 400ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(7) {
+    animation-delay: 470ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(8) {
+    animation-delay: 540ms;
+  }
+  .stagger-group[data-revealed="true"] > *:nth-child(n + 9) {
+    animation-delay: 600ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal[data-revealed="true"],
+    .stagger-group[data-revealed="true"] > * {
+      animation: none;
+    }
+  }
 }

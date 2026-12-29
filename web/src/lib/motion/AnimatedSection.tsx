@@ -1,28 +1,30 @@
-// src/components/motion/AnimatedSection.tsx
+// src/lib/motion/AnimatedSection.tsx
 "use client";
 
-import { m, HTMLMotionProps } from "framer-motion";
+import type { HTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
+import { useReveal } from "./useReveal";
 
-import { staggerContainer, fadeInUp } from "./variants";
-import { useSafeVariants } from "./use-reduced-motion";
-
-interface AnimatedSectionProps extends HTMLMotionProps<"section"> {
-    children: React.ReactNode;
-    stagger?: boolean;
+interface AnimatedSectionProps extends HTMLAttributes<HTMLDivElement> {
+    children: ReactNode;
 }
 
-export function AnimatedSection({ children, stagger = false, ...props }: AnimatedSectionProps) {
-    const variants = useSafeVariants(stagger ? staggerContainer : fadeInUp);
+/**
+ * Reveal wrapper for headings and single blocks.
+ * The content is visible in the server HTML. A short fade-up plays when the
+ * block enters the viewport (see `.reveal` in globals.css).
+ */
+export function AnimatedSection({ children, className, ...props }: AnimatedSectionProps) {
+    const { ref, revealed } = useReveal<HTMLDivElement>();
 
     return (
-        <m.section
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={variants}
+        <div
+            ref={ref}
+            data-revealed={revealed ? "true" : undefined}
+            className={cn("reveal", className)}
             {...props}
         >
             {children}
-        </m.section>
+        </div>
     );
 }

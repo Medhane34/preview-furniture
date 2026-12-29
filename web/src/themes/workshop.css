@@ -1,0 +1,247 @@
+/* src/themes/workshop.css
+ * Wise Furniture — "Workshop Warmth" theme (Direction C)
+ * with modular discipline from "Bento Showroom" (Direction B) for commerce parts.
+ *
+ * Mode-agnostic primitives, semantic tokens for light and dark,
+ * and the full HeroUI v3 variable set. Imported after @heroui/styles in globals.css.
+ *
+ * Selectors:
+ *   Light: :root, .light, [data-theme="workshop"]
+ *   Dark:  .dark, [data-theme="workshop-dark"]
+ * next-themes with attribute="class" adds .light / .dark to <html>.
+ */
+
+@layer base {
+  :root,
+  .light,
+  [data-theme="workshop"] {
+    color-scheme: light;
+
+    /* == Primitives (mode-agnostic) == */
+    --white: oklch(100% 0 0);
+    --black: oklch(0% 0 0);
+    --snow: oklch(0.985 0.012 88);        /* warm cream */
+    --eclipse: oklch(0.27 0.028 65);      /* warm espresso ink */
+
+    /* Spacing & layout */
+    --spacing: 0.25rem;
+    --border-width: 1px;
+    --field-border-width: 1px;
+    --disabled-opacity: 0.5;
+    --ring-offset-width: 2px;
+    --cursor-interactive: pointer;
+    --cursor-disabled: not-allowed;
+
+    /* Radius — Direction C: soft cards, chunky fields */
+    --radius: 0.5rem;                     /* 8px cards */
+    --field-radius: 0.625rem;             /* 10px fields */
+
+    /* Fonts (loaded in layout.tsx via next/font) */
+    --font-heading: var(--font-newsreader);
+    --font-body: var(--font-source-sans);
+    --font-code: var(--font-geist-mono);
+    --font-sans: var(--font-body);
+
+    /* Motion tokens (site-wide; see motion plan next) */
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --duration-slow: 450ms;
+    --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);   /* soft unfold */
+    --ease-press: cubic-bezier(0.4, 0, 0.2, 1);     /* button press */
+
+    /* == Light theme == */
+    /* Base — warm oat paper, never pure white */
+    --background: oklch(0.943 0.022 82);            /* oat paper */
+    --foreground: var(--eclipse);                   /* espresso ink */
+    --muted: oklch(0.46 0.028 68);                  /* warm brown-gray */
+
+    /* Surfaces — cream cards over oat */
+    --surface: oklch(0.977 0.014 88);               /* cream card */
+    --surface-foreground: var(--foreground);
+    --surface-secondary: oklch(0.955 0.020 84);
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: oklch(0.925 0.022 82);
+    --surface-tertiary-foreground: var(--foreground);
+
+    /* Overlay — popovers, modals, drawers */
+    --overlay: oklch(0.985 0.010 88);
+    --overlay-foreground: var(--foreground);
+
+    /* Neutral interactive */
+    --default: oklch(0.915 0.018 82);
+    --default-foreground: var(--foreground);
+
+    /* Accent — clay (terracotta) */
+    --accent: oklch(0.505 0.115 43);
+    --accent-foreground: oklch(0.985 0.012 88);
+
+    /* Status */
+    --success: oklch(0.50 0.075 148);               /* deep sage */
+    --success-foreground: oklch(0.985 0.012 88);
+    --warning: oklch(0.68 0.12 70);                 /* oak */
+    --warning-foreground: oklch(0.22 0.02 65);
+    --danger: oklch(0.50 0.16 28);                  /* brick */
+    --danger-foreground: oklch(0.985 0.012 88);
+
+    /* Form fields */
+    --field-background: oklch(0.985 0.010 88);
+    --field-foreground: var(--foreground);
+    --field-placeholder: var(--muted);
+    --field-border: oklch(0.86 0.020 80);
+
+    /* Component accents */
+    --segment: oklch(0.985 0.010 88);
+    --segment-foreground: var(--foreground);
+
+    /* Lines & focus */
+    --border: oklch(0.86 0.020 80);
+    --separator: oklch(0.88 0.018 80);
+    --focus: var(--accent);
+    --link: oklch(0.46 0.11 43);                    /* readable clay ink */
+    --backdrop: oklch(0.20 0.02 60 / 0.55);
+
+    /* Scrollbars */
+    --scrollbar: var(--scrollbar-thumb);
+    --scrollbar-thumb: color-mix(in oklch, var(--foreground) 18%, transparent);
+    --scrollbar-track: transparent;
+    --scrollbar-gutter: auto;
+    --scrollbar-width: thin;
+    --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+    /* Shadows — warm and soft, never gray */
+    --surface-shadow:
+      0 1px 0 0 oklch(0.27 0.028 65 / 0.05),
+      0 2px 6px 0 oklch(0.27 0.028 65 / 0.06);
+    --overlay-shadow:
+      0 2px 8px 0 oklch(0.27 0.028 65 / 0.08),
+      0 14px 32px 0 oklch(0.27 0.028 65 / 0.12);
+    --field-shadow: inset 0 1px 2px 0 oklch(0.27 0.028 65 / 0.06);
+
+    /* Skeleton + tooltip */
+    --skeleton-animation: shimmer;
+    --tooltip-delay: 1500ms;
+    --tooltip-close-delay: 500ms;
+
+    /* == Brand & site semantic tokens (Workshop Warmth) == */
+    --clay: var(--accent);
+    --sage: oklch(0.50 0.075 148);
+    --sage-foreground: oklch(0.985 0.012 88);
+    --oak: oklch(0.635 0.085 68);
+    --oak-foreground: oklch(0.22 0.02 65);
+    --linen: oklch(0.90 0.025 82);
+
+    /* Modular layers (Direction B discipline for commerce sections) */
+    --surface-sunken: oklch(0.925 0.022 82);
+    --surface-raised: oklch(0.988 0.008 88);
+    --card-border: oklch(0.86 0.020 80);
+
+    /* Product badges */
+    --badge-new: var(--sage);
+    --badge-new-foreground: var(--sage-foreground);
+    --badge-sale: var(--clay);
+    --badge-sale-foreground: var(--accent-foreground);
+    --badge-made: var(--oak);
+    --badge-made-foreground: var(--oak-foreground);
+
+    /* Bands that span the page */
+    --announcement: oklch(0.30 0.030 60);
+    --announcement-foreground: oklch(0.95 0.020 85);
+    --footer: oklch(0.27 0.028 62);
+    --footer-foreground: oklch(0.945 0.018 84);
+    --whatsapp: oklch(0.55 0.13 148);
+    --whatsapp-foreground: oklch(0.985 0.012 88);
+
+    /* Paper grain overlay strength (0 = off) */
+    --grain-opacity: 0.05;
+  }
+
+  .dark,
+  [data-theme="workshop-dark"] {
+    color-scheme: dark;
+
+    /* == Dark theme — warm espresso, never pure black == */
+    --background: oklch(0.18 0.015 55);             /* espresso */
+    --foreground: oklch(0.935 0.018 85);            /* warm cream */
+    --muted: oklch(0.72 0.020 75);
+
+    /* Surfaces — step up by lightness, borders carry structure */
+    --surface: oklch(0.225 0.018 57);
+    --surface-foreground: var(--foreground);
+    --surface-secondary: oklch(0.265 0.020 58);
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: oklch(0.30 0.022 60);
+    --surface-tertiary-foreground: var(--foreground);
+
+    --overlay: oklch(0.24 0.020 58);
+    --overlay-foreground: var(--foreground);
+
+    --default: oklch(0.30 0.018 60);
+    --default-foreground: var(--foreground);
+
+    /* Accent lifted for contrast on espresso */
+    --accent: oklch(0.72 0.105 50);
+    --accent-foreground: oklch(0.18 0.015 55);
+
+    /* Status */
+    --success: oklch(0.70 0.085 148);
+    --success-foreground: oklch(0.16 0.02 150);
+    --warning: oklch(0.78 0.11 72);
+    --warning-foreground: oklch(0.20 0.02 65);
+    --danger: oklch(0.62 0.16 28);
+    --danger-foreground: oklch(0.98 0.01 85);
+
+    /* Form fields */
+    --field-background: oklch(0.245 0.018 58);
+    --field-foreground: var(--foreground);
+    --field-placeholder: oklch(0.65 0.02 75);
+    --field-border: oklch(0.34 0.02 60);
+
+    --segment: oklch(0.33 0.018 60);
+    --segment-foreground: var(--foreground);
+
+    /* Lines & focus */
+    --border: oklch(0.33 0.018 60);
+    --separator: oklch(0.29 0.016 58);
+    --focus: var(--accent);
+    --link: oklch(0.78 0.09 52);
+    --backdrop: oklch(0.10 0.01 50 / 0.65);
+
+    --scrollbar: var(--scrollbar-thumb);
+    --scrollbar-thumb: color-mix(in oklch, var(--foreground) 18%, transparent);
+
+    /* Shadows — flat elevation with a hairline highlight */
+    --surface-shadow: 0 0 0 1px oklch(1 0 0 / 0.06) inset;
+    --overlay-shadow:
+      0 0 1px 0 oklch(1 0 0 / 0.18) inset,
+      0 12px 32px 0 oklch(0 0 0 / 0.5);
+    --field-shadow: 0 0 0 1px oklch(1 0 0 / 0.04) inset;
+
+    /* == Brand & site semantic tokens (dark) == */
+    --clay: oklch(0.72 0.105 50);
+    --sage: oklch(0.70 0.085 148);
+    --sage-foreground: oklch(0.16 0.02 150);
+    --oak: oklch(0.72 0.09 68);
+    --oak-foreground: oklch(0.20 0.02 65);
+    --linen: oklch(0.34 0.020 70);
+
+    --surface-sunken: oklch(0.155 0.012 52);
+    --surface-raised: oklch(0.26 0.020 58);
+    --card-border: oklch(0.35 0.020 60);
+
+    --badge-new: var(--sage);
+    --badge-new-foreground: var(--sage-foreground);
+    --badge-sale: var(--clay);
+    --badge-sale-foreground: var(--accent-foreground);
+    --badge-made: var(--oak);
+    --badge-made-foreground: var(--oak-foreground);
+
+    --announcement: oklch(0.14 0.012 50);
+    --announcement-foreground: oklch(0.935 0.018 85);
+    --footer: oklch(0.145 0.012 50);
+    --footer-foreground: oklch(0.935 0.018 85);
+    --whatsapp: oklch(0.68 0.13 148);
+    --whatsapp-foreground: oklch(0.16 0.02 150);
+
+    --grain-opacity: 0.04;
+  }
+}
